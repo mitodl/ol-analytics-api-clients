@@ -20,7 +20,7 @@ repos:
         name: prettier
         entry: prettier --write --ignore-unknown
         language: node
-        additional_dependencies: ["prettier@3.10.1"]
+        additional_dependencies: ["prettier@3.10.2"]
         types_or: [json, yaml, markdown]
         args:
           - --no-config
