@@ -702,7 +702,7 @@ export const CatalogApiAxiosParamCreator = function (configuration?: Configurati
          * @param {boolean | null} [contract_is_active] 
          * @param {string | null} [courserun_id] 
          * @param {string | null} [courserun_starts_after] Return only course runs starting at or after this instant. Self-paced or otherwise unscheduled runs have no start date and match neither this nor courserun_starts_before; a partitioned sync needs one pass with neither set to pick those up.
-         * @param {string | null} [courserun_starts_before] Return only course runs starting strictly before this instant.
+         * @param {string | null} [courserun_starts_before] Return only course runs that start strictly before this instant.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
@@ -788,7 +788,7 @@ export const CatalogApiFp = function(configuration?: Configuration) {
          * @param {boolean | null} [contract_is_active] 
          * @param {string | null} [courserun_id] 
          * @param {string | null} [courserun_starts_after] Return only course runs starting at or after this instant. Self-paced or otherwise unscheduled runs have no start date and match neither this nor courserun_starts_before; a partitioned sync needs one pass with neither set to pick those up.
-         * @param {string | null} [courserun_starts_before] Return only course runs starting strictly before this instant.
+         * @param {string | null} [courserun_starts_before] Return only course runs that start strictly before this instant.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
@@ -840,7 +840,7 @@ export interface CatalogApiListCoursesRequest {
     readonly courserun_starts_after?: string | null
 
     /**
-     * Return only course runs starting strictly before this instant.
+     * Return only course runs that start strictly before this instant.
      */
     readonly courserun_starts_before?: string | null
 
@@ -882,7 +882,7 @@ export const EnrollmentsApiAxiosParamCreator = function (configuration?: Configu
          * @param {Array<CompletionStatusFilter>} [completion_status] 
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
-         * @param {boolean} [include_inactive] Include deactivated enrollments (unenrolled, refunded, transferred).
+         * @param {boolean} [include_inactive] Include deactivated enrollments: unenrolled, refunded or transferred.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
@@ -978,7 +978,7 @@ export const EnrollmentsApiFp = function(configuration?: Configuration) {
          * @param {Array<CompletionStatusFilter>} [completion_status] 
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
-         * @param {boolean} [include_inactive] Include deactivated enrollments (unenrolled, refunded, transferred).
+         * @param {boolean} [include_inactive] Include deactivated enrollments: unenrolled, refunded or transferred.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
@@ -1040,7 +1040,7 @@ export interface EnrollmentsApiListEnrollmentsRequest {
     readonly updated_before?: string | null
 
     /**
-     * Include deactivated enrollments (unenrolled, refunded, transferred).
+     * Include deactivated enrollments: unenrolled, refunded or transferred.
      */
     readonly include_inactive?: boolean
 
@@ -1080,7 +1080,7 @@ export const LearnersApiAxiosParamCreator = function (configuration?: Configurat
          * @param {Array<string>} [learner_id] Learner ID to filter on. Repeat the parameter for several.
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
-         * @param {boolean} [include_inactive] Include deactivated enrollments (unenrolled, refunded, transferred).
+         * @param {boolean} [include_inactive] Include deactivated enrollments: unenrolled, refunded or transferred.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
@@ -1166,7 +1166,7 @@ export const LearnersApiFp = function(configuration?: Configuration) {
          * @param {Array<string>} [learner_id] Learner ID to filter on. Repeat the parameter for several.
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
-         * @param {boolean} [include_inactive] Include deactivated enrollments (unenrolled, refunded, transferred).
+         * @param {boolean} [include_inactive] Include deactivated enrollments: unenrolled, refunded or transferred.
          * @param {number} [limit] 
          * @param {number} [offset] 
          * @param {*} [options] Override http request option.
@@ -1224,7 +1224,7 @@ export interface LearnersApiListLearnersRequest {
     readonly updated_before?: string | null
 
     /**
-     * Include deactivated enrollments (unenrolled, refunded, transferred).
+     * Include deactivated enrollments: unenrolled, refunded or transferred.
      */
     readonly include_inactive?: boolean
 
