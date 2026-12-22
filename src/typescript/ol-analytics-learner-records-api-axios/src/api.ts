@@ -878,7 +878,7 @@ export const EnrollmentsApiAxiosParamCreator = function (configuration?: Configu
          * @param {string} organization_id 
          * @param {number | null} [contract_id] 
          * @param {string | null} [courserun_id] 
-         * @param {Array<string>} [learner_id] Repeat for several.
+         * @param {Array<string>} [learner_id] Learner ID to filter on. Repeat the parameter for several.
          * @param {Array<CompletionStatusFilter>} [completion_status] 
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
@@ -974,7 +974,7 @@ export const EnrollmentsApiFp = function(configuration?: Configuration) {
          * @param {string} organization_id 
          * @param {number | null} [contract_id] 
          * @param {string | null} [courserun_id] 
-         * @param {Array<string>} [learner_id] Repeat for several.
+         * @param {Array<string>} [learner_id] Learner ID to filter on. Repeat the parameter for several.
          * @param {Array<CompletionStatusFilter>} [completion_status] 
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
@@ -1023,7 +1023,7 @@ export interface EnrollmentsApiListEnrollmentsRequest {
     readonly courserun_id?: string | null
 
     /**
-     * Repeat for several.
+     * Learner ID to filter on. Repeat the parameter for several.
      */
     readonly learner_id?: Array<string>
 
@@ -1077,7 +1077,7 @@ export const LearnersApiAxiosParamCreator = function (configuration?: Configurat
          * @summary Learner roster with progress rollups
          * @param {string} organization_id 
          * @param {number | null} [contract_id] 
-         * @param {Array<string>} [learner_id] Repeat for several.
+         * @param {Array<string>} [learner_id] Learner ID to filter on. Repeat the parameter for several.
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
          * @param {boolean} [include_inactive] Include deactivated enrollments (unenrolled, refunded, transferred).
@@ -1163,7 +1163,7 @@ export const LearnersApiFp = function(configuration?: Configuration) {
          * @summary Learner roster with progress rollups
          * @param {string} organization_id 
          * @param {number | null} [contract_id] 
-         * @param {Array<string>} [learner_id] Repeat for several.
+         * @param {Array<string>} [learner_id] Learner ID to filter on. Repeat the parameter for several.
          * @param {string | null} [updated_since] Return only records changed at or after this instant, plus removed records. At most 90 days ago, and not before change tracking began; an older value is a 400, and the client reloads in full.
          * @param {string | null} [updated_before] Return only records changed strictly before this instant. Paired with updated_since, bounds a window for a partitioned backfill or replay.
          * @param {boolean} [include_inactive] Include deactivated enrollments (unenrolled, refunded, transferred).
@@ -1209,7 +1209,7 @@ export interface LearnersApiListLearnersRequest {
     readonly contract_id?: number | null
 
     /**
-     * Repeat for several.
+     * Learner ID to filter on. Repeat the parameter for several.
      */
     readonly learner_id?: Array<string>
 
